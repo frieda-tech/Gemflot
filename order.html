@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemflot Bites n' Drinks - Order</title>
+    <meta name="description" content="Place your order for Gemflot pastries, drinks and cakes. Fill the form to order online.">
+    <meta property="og:title" content="Gemflot Bites n' Drinks - Order">
+    <meta property="og:description" content="Place your order for delicious pastries, tigernut milk, cakes and drinks.">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main">
+    <section class="order-section">
+      <h2>Place Your Order</h2>
+      <form id="order-form" action="submit_order.html" method="post">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="item">Select Item:</label><br>
+        <select id="item" name="item" required>
+          <option value="pastries">Pastries</option>
+          <option value="tigernut_milk">Tigernut Milk</option>
+          <option value="cakes">Cakes</option>
+          <option value="zobo_drink">Zobo Drink</option>
+          <option value="snacks">Snacks</option>
+        </select><br><br>
+
+        <label for="item-description">Item Description:</label><br>
+        <textarea name="item-description" id="item-description" rows="4" required></textarea><br><br>
+
+        <label for="quantity">Total Quantity:</label><br>
+        <input type="number" id="quantity" name="quantity" min="1" required><br><br>
+
+        <label for="delivery_address">Delivery Address:</label><br>
+        <textarea id="delivery_address" name="delivery_address" rows="4" required></textarea><br><br>
+
+        <input type="submit" class="submit-btn" value="Submit Order">
+
+        <br><br>
+        
+        <p>Or reach us via WhatsApp by clicking the button below:</p>
+
+        <a class="btn" href="https://wa.me/2347037493865?text=Hello,%20I%20want%20to%20place%20an%20order">
+          Order via WhatsApp
+        </a>
+      </form>
+
+      <!-- Success modal (shown on successful client-side submit) -->
+      <div id="success-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-content">
+          <p class="modal-message">Your order was submitted successfully — thank you! <br> Please check your email for confirmation.</p>
+          <button type="button" class="modal-close">OK</button>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <footer id="main-footer">&copy; 2025 Gemflot Bites n' Drinks. All rights reserved.</footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

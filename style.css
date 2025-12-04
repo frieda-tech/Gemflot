@@ -1,0 +1,288 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --accent: #A97458;
+  --light: #FFF5E9;
+  --dark: #222222;
+  --highlight: #F3B37A;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--light);
+  color: var(--dark);
+  margin: 0.5rem;
+}
+
+h1, h2, h3 { margin: 0; }
+
+/* Header */
+header {
+  background: white;
+  padding: 1rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 100;
+  border-bottom: 2px solid var(--accent);
+}
+
+header .logo img { height: 3rem; }
+
+header nav a {
+  margin-left: 2rem;
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+header nav a:hover { color: var(--accent); }
+
+/* Hero */
+.hero {
+  background: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+}
+
+.button,
+.submit-btn,
+.btn { /* shared button styles */
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--highlight);
+  color: var(--dark);
+  border: none;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.button:hover,
+.submit-btn:hover,
+.btn:hover { background-color: var(--accent); color: white; transform: translateY(-2px); }
+
+/* About */
+#about {
+  background-color: var(--light);
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+#about h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+
+#about p { font-size: 1rem; max-width: 600px; margin: auto; line-height: 1.5; }
+
+/* Order */
+#order { padding: 4rem 2rem; text-align: center; }
+#order h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+
+#order p { font-size: 1rem; margin: auto; line-height: 1.5; }
+
+/* Menu */
+#menu { padding: 60px 20px; }
+#menu h2 { font-size: 2.5rem; text-align: center; margin-bottom: 1rem; }
+#menu p { font-size: 1rem; margin: auto; line-height: 1.5; text-align: center; margin-bottom: 3rem; max-width: 600px; }
+
+.menu-card { display: flex; flex-direction: column; gap: 3.125rem; }
+.menu-item { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.menu-item img { width: 100%; height: auto; max-height: 35rem; border-radius: 1.25rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+.menu-item .menu-text h3 { font-size: 1.7rem; margin-bottom: 0.5rem; color: var(--accent); }
+.menu-item:nth-child(even) { direction: rtl; }
+.menu-item:nth-child(even) .menu-text { direction: ltr; }
+
+/* Contact */
+#contact { margin-top: 4rem; line-height: 2rem; }
+#contact .contact_intro h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+#contact .contact_intro p { font-size: 1.1rem; margin: auto; line-height: 1.5; }
+#contact .contact_intro a { text-decoration: none; }
+#contact .contact_intro a:hover { text-decoration: underline; }
+
+#contact .contact_form { margin-top: 2rem; margin-bottom: 5rem; }
+#contact .contact_form h3 { font-size: 1.5rem; }
+.form_group { margin-bottom: 1.5rem; }
+label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+
+/* Fixed input selectors */
+input[type="text"],
+input[type="email"],
+textarea { width: 100%; padding: 0.75rem; border: 1px solid #bdc3c7; border-radius: 4px; font-size: 1rem; box-sizing: border-box; resize: vertical; }
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus { outline: none; border-color: #3498db; box-shadow: 0 0 5px rgba(52,152,219,0.25); }
+
+.return-button { text-decoration: none; }
+.return-button:hover { text-decoration: underline; }
+
+#main-footer { text-align: right; padding: 10px; margin-top: 40px; width: 100%; }
+
+/* Order section styles (if present) */
+.order-section { padding: 4rem 2rem; text-align: center; }
+.order-section h2 { font-size: 2.5rem; margin-bottom: 3rem; }
+.order-section form { max-width: 600px; margin: auto; text-align: left; }
+.order-section input[type="submit"] { padding: 0.75rem 1.5rem; }
+
+/* --- Section entrance animations (no JS) --- */
+/* --- Section entrance animations --- */
+/* Preferred approach: class-based animations + IntersectionObserver (JS) */
+/* Add `.fade-section` to any section you want animated on scroll. JS will toggle `.in-view`. */
+.fade-section {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 800ms cubic-bezier(0.22, 0.95, 0.3, 1), transform 800ms cubic-bezier(0.22, 0.95, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fade-section.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* removed aspect-ratio/object-fit to avoid cropping images; images will keep natural ratio */
+
+/* Slight stagger support using inline style or data-delay attribute (JS will apply delay if present). */
+
+/* Fallback CSS-only automatic animation on load for older cases (keeps previous behavior) */
+body > section:not(.fade-section) {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: sectionFade 0.6s ease forwards;
+}
+body > section:not(.fade-section):nth-of-type(1) { animation-delay: 0.05s; }
+body > section:not(.fade-section):nth-of-type(2) { animation-delay: 0.15s; }
+body > section:not(.fade-section):nth-of-type(3) { animation-delay: 0.25s; }
+body > section:not(.fade-section):nth-of-type(4) { animation-delay: 0.35s; }
+body > section:not(.fade-section):nth-of-type(5) { animation-delay: 0.45s; }
+
+section:target {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  animation: none !important;
+}
+
+@keyframes sectionFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Experimental CSS-only scroll-linked animations are possible using
+   the Scroll-Linked Animations API (e.g. @scroll-timeline). Browser
+   support is limited—so we recommend using the IntersectionObserver
+   JS approach above for reliable behavior. If you want, I can add
+   an opt-in experimental block later. */
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  body > section { opacity: 1; transform: none; }
+}
+
+/* small responsive tweaks */
+@media (max-width: 800px) {
+  .menu-item { grid-template-columns: 1fr; }
+  header { padding: 1rem; }
+  .hero h1 { font-size: 2rem; }
+}
+
+/* Success modal styles */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 260ms ease;
+  z-index: 1000;
+}
+.modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+.modal-content {
+  background: white;
+  color: var(--dark);
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  min-width: 260px;
+  max-width: 90%;
+  text-align: center;
+  transform: translateY(6px) scale(0.98);
+  transition: transform 260ms cubic-bezier(.2,.9,.3,1);
+}
+.modal.show .modal-content { transform: translateY(0) scale(1); }
+.modal-message { margin: 0 0 0.75rem 0; font-weight: 600; }
+.modal-close {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.modal-close:hover { background: var(--highlight); color: var(--dark); }
+
+/* Accessibility helpers */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  background: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  z-index: 1200;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
